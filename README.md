@@ -34,7 +34,7 @@ Useful options: `--hflip` (this fan needed it), `--rotation-deg`, `--no-ring`, `
 
 Copy the clips to the root of the fan's SD card (FAT32). Do the copy on Linux and `sync && umount` before removing the card.
 
-**File limit:** this fan started normally with 21 clips on the card and failed to start with 51 or more. When it fails, `/info` returns an empty model name and `/DCIM` lists nothing. The exact limit is not known.
+**File limit:** the fans started normally with 21 and 36 clips on the card (36 = `$(seq 0 3 99) 100` plus `ALARM.bin`) and failed to start with 51 or more. When it fails, `/info` returns an empty model name and `/DCIM` lists nothing. The exact limit is not known.
 
 ## Running the bridge
 
