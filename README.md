@@ -26,11 +26,22 @@ Requirements: `python3-numpy`, `python3-pil`, and `ffmpeg` only if you use your 
 The header is copied from an app-made clip that came with the fan. Header length varies between clips; `mini12.py` expects one with a 740-byte header (`06Jellyfish.bin` on this fan).
 
 ```
-python3 mini12.py --stock fan-backup/06Jellyfish.bin --out battery --hflip $(seq 0 5 100)
+python3 mini12.py --stock fan-backup/06Jellyfish.bin --out battery --hflip --style fill $(seq 0 3 99) 100
 python3 mini12.py --stock fan-backup/06Jellyfish.bin --out battery --hflip --alarm
 ```
 
 Useful options: `--hflip` (this fan needed it), `--rotation-deg`, `--no-ring`, `--seconds`, `--alarm-text`, `--alarm-audio FILE`.
+
+`--style` picks the look:
+
+- `still` (default): a fixed number with a gauge ring.
+- `fill`: the disc fills from the bottom to the reading with a moving wave, a light runs round the ring, and the number has a black outline. This is the one in use.
+- `gauge`: a still neon number; a light sweeps from 0 to the reading round the ring.
+- `spin`: the number turns back and forth. On the fan it looks like it squeezes in and out, so it is not recommended.
+
+The animated styles loop seamlessly over the clip and take the same space on the card as `still`.
+
+`--preview` saves a picture of each clip (an animated GIF for animated styles) showing only what the LEDs can light. The fan shows nothing below about 28% brightness and full brightness from about 78%, so soft glows and dark shading disappear on the fan. Keep every part of a design above that floor.
 
 Copy the clips to the root of the fan's SD card (FAT32). Do the copy on Linux and `sync && umount` before removing the card.
 
